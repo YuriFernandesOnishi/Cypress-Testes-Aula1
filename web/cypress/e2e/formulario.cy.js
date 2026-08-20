@@ -120,7 +120,7 @@ describe('Formulario de Consultoria', () => {
   it('Deve fazer upload de arquivo', () => {
     cy.get('input[type="file"]')
       .selectFile(
-        'cypress/fixtures/example.json',
+        'cypress/fixtures/header.png',
         { force: true }
       );
 
@@ -129,7 +129,7 @@ describe('Formulario de Consultoria', () => {
         const file = $input[0].files[0];
 
         expect(file).to.exist;
-        expect(file.name).to.equal('example.json');
+        expect(file.name).to.equal('header.png');
       });
   });
 
