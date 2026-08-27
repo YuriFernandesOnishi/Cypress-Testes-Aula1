@@ -304,6 +304,19 @@ describe('Formulario de Consultoria', () => {
       });
   });
 
+  it('Deve preencher o campo de tecnologias', () => {
+    cy.get('input[id="technologies"]')
+      .type('React{enter}Node.js{enter}MongoDB{enter}');
+
+    cy.get('input[id="technologies"]')
+      .should('have.value', '');
+
+    ['React', 'Node.js', 'MongoDB'].forEach((tech) => {
+      cy.contains('span', tech)
+        .should('be.visible');
+    });
+  });
+
   it('Deve limpar campos preenchidos', () => {
     cy.get('input[id="name"]')
       .type('João Silva');
